@@ -146,7 +146,7 @@ def fetch_historical_topology(
             params={"db": constants.INFLUXDB_DATABASE, "q": query},
             headers={
                 "Accept": "application/csv",
-                "Authorization": f"Bearer {constants.MONIT_DATASOURCES_TOKEN}",
+                "Authorization": f"{constants.MONIT_AUTHORIZATION_TYPE} {constants.MONIT_DATASOURCES_TOKEN}",
             },
             timeout=constants.MONIT_REQUEST_TIMEOUT_SECONDS,
             stream=True,
